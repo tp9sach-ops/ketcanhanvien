@@ -1,27 +1,25 @@
 # BÀN GIAO - Web POS Nón Sơn (repo tp9sach-ops/ketcanhanvien, nhánh main)
 
 ## Yêu cầu của người dùng (QUAN TRỌNG)
-Làm TRANG WEB BÁN HÀNG (POS) chạy được, giao diện VÀ tính năng y hệt ảnh/video (Odoo POS Nón Sơn, CH06001 CTO Cần Thơ 1). Trang hướng dẫn ở /huongdan. Người dùng muốn có TẤT CẢ sản phẩm + mã hàng + giá thật của Nón Sơn, lưu trữ vào GAS (Google Apps Script + Google Sheet).
+Làm TRANG WEB BÁN HÀNG (POS) chạy được, giao diện VÀ tính năng y hệt ảnh/video (Odoo POS Nón Sơn, CH06001 CTO Cần Thơ 1). Trang hướng dẫn ở /huongdan. Cần TẤT CẢ sản phẩm + mã + giá của Nón Sơn, lưu vào GAS (Google Sheet).
 
 ## Cấu trúc repo
-- `index.html` redirect sang `pos.html`. `pos.html`: POS chính (1 file, localStorage `posNS`, URL GAS ở `gasUrl`). `extra.js`: Đổi hàng, Chênh lệch đổi, Xuất HĐĐT, ghi đè hàm addP/qty/pay/doPay/todo của pos.html (nạp sau pos.html). Sửa tính năng mới nên sửa extra.js để đỡ phải viết lại pos.html.
-- `huongdan/index.html`: trang hướng dẫn. `images/`, `video/`.
-- `gas/Code.gs`: backend GAS (sheet SanPham, KhachHang, DonHang, CaBanHang; GET ?action=init; POST text/plain action = order|session|customer|import).
-- Pages: https://tp9sach-ops.github.io/ketcanhanvien/ (Settings > Pages > main / root).
+- `index.html` redirect sang `pos.html`. `pos.html`: POS gốc (1 file, localStorage `posNS`, URL GAS ở `gasUrl`).
+- `extra.js`: Đổi hàng, Chênh lệch đổi, Xuất HĐĐT; ở cuối nạp `ui2.js`.
+- `ui2.js` (MỚI): ghi đè saleView/centerView/search/addP/doClose/confirmClose... Gồm: danh mục 48 mũ từ ảnh nonson.vn (mảng CAT đầu file), màn hình thẻ POS (Lần đóng ca cuối, Số dư tiền mặt, CẬP NHẬT DỮ LIỆU), form ca (SỬA > Trưởng ca / NVBH nhiều mã > LƯU > MỞ CA), ca đang xử lý (Đơn nhận cọc, Đơn trả cọc, Chi phí, tab Thanh toán/Đơn cọc/Chi Phí, kết ca thực tế, chênh lệch), thanh mã nhanh 209000001..., Trung tâm (màn hình chính, menu Tồn kho, bảng điều khiển, Báo cáo > Tồn kho hiện tại có ô gợi ý sản phẩm, nút ĐẨY DANH MỤC LÊN GAS).
+- `huongdan/index.html`, `images/`, `video/`, `gas/Code.gs`.
 
-## DANH MỤC SẢN PHẨM THẬT — CHƯA NẠP ĐƯỢC
-- AI không truy cập được nonson.vn (web_fetch bị ROBOTS_UNREACHABLE; bash không có mạng tới nonson.vn). Kết quả tìm kiếm chỉ cho mã mẫu mã website (ví dụ NS008BTG-VG256-L), KHÔNG có giá và KHÔNG phải mã nội bộ Odoo (201710073). Không tự bịa giá/mã.
-- Cách đúng: người dùng xuất từ Odoo (Trung tâm > Tồn kho > Báo cáo > Tồn kho hiện tại > Tải dữ liệu > Xuất báo cáo) ra Excel: Mã | Tên | Giá bán | Tồn; dán vào POS (Tồn kho > NHẬP SẢN PHẨM TỪ EXCEL) hoặc gửi file cho AI chuẩn hóa.
+## Dữ liệu sản phẩm
+- Mã dùng làm khóa là MÃ WEB (VD BMP-TR143), giá = giá niêm yết; giá khuyến mãi web lưu ở SALE (chỉ hiện trong danh sách chọn). Đây KHÔNG phải mã Odoo (201710073, 203030090...) và chưa có size, tồn thật.
+- Mã chưa nhập tồn (S.tr) bán không bị chặn hết hàng; nhập tồn qua Tồn kho > NHẬP SẢN PHẨM TỪ EXCEL (Mã | Tên | Giá | Tồn) thì mã đó thành có theo dõi tồn.
+- Người dùng nên xuất Odoo (Tồn kho > Báo cáo > Tồn kho hiện tại > Xuất báo cáo) để có mã nội bộ + size + tồn thật.
 
-## Bật GAS (người dùng làm 1 lần)
-Tạo Google Sheet > Apps Script > dán gas/Code.gs > Triển khai ứng dụng web (Thực thi bằng Tôi, Ai cũng truy cập) > copy URL /exec > POS bấm ⚙ GAS, dán, Lưu. URL công khai, chưa có xác thực.
+## Chưa làm / chưa chắc
+1. CHƯA test trên trình duyệt thật và GAS thật (mới chạy thử logic bằng Node với môi trường giả).
+2. Các mục menu Tồn kho khác (Tất cả phiếu kho, Kiểm kê, Điều chuyển...) chỉ là trang trống; chỉ làm Tồn kho hiện tại, Dịch chuyển sản phẩm, bảng điều khiển.
+3. Mã nhanh 209000001, 211100001, 302010001-4, 302020001 trong ảnh chưa biết tên/giá: bấm sẽ báo chưa có trong danh mục.
+4. Logo Nón Sơn đang là chữ, chưa có ảnh logo/ảnh nền. Mật khẩu chiết khấu demo `1234`, GAS chưa có xác thực, HĐĐT chỉ là bản in thử.
+5. Video chỉ quay mở ca và phiếu báo cáo ca; chưa có video đóng ca thật.
+6. Cuối mỗi phiên: cập nhật file này.
 
-## Đã có
-Mở ca, đếm tiền 11 mệnh giá, bán hàng (tìm mã/tên, danh sách chọn), khách hàng, chiết khấu (mật khẩu demo `1234`), thanh toán, ghi chú, coupon GIAM50K, xoá, tra cứu đơn, đóng ca, Tồn kho (tải, xuất CSV, nhập), đồng bộ GAS (đơn/ca/khách/sản phẩm).
-Mới (extra.js): Đổi hàng (chọn đơn cũ, chọn hàng trả => dòng SL âm, chống trả trùng; chọn hàng mới; thanh toán hoặc hoàn tiền nếu tổng âm; tồn kho tự cộng lại), Chênh lệch đổi (trả thêm/hoàn lại), Xuất HĐĐT (biểu mẫu in bản xem trước, KHÔNG phát hành thật; ghi S.einv local). Muốn hóa đơn thật phải tích hợp nhà cung cấp HĐĐT (VNPT/Viettel/MISA...).
-
-## Cần làm tiếp
-1. CHƯA TEST trên trình duyệt thật và GAS thật: chạy toàn luồng (mở ca > bán > chiết khấu > thanh toán > đổi hàng > HĐĐT > tồn kho > đóng ca), sửa lỗi. Đơn đổi/trả chưa được đánh dấu riêng trên GAS (chỉ là đơn tổng âm).
-2. Nạp danh mục thật từ Odoo.
-3. Bám giao diện ảnh (logo, ảnh nền home, popup), mật khẩu phòng cam thật, xác thực GAS, cân nhắc repo private.
-4. Cuối mỗi phiên: cập nhật file này.
+Bật GAS: Sheet > Apps Script > dán gas/Code.gs > Triển khai ứng dụng web > POS bấm ⚙ GAS dán URL /exec. Pages: Settings > Pages > main / root.
