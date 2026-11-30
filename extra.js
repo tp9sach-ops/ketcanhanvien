@@ -120,3 +120,6 @@
     return _todo(n);
   };
 })();
+
+// nạp ui2.js (danh mục Nón Sơn + màn hình theo ảnh)
+(function () { const s = document.createElement('script'); s.src = 'ui2.js?v=1'; document.body.appendChild(s); })();
