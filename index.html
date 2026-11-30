@@ -119,9 +119,13 @@ footer{padding:24px 16px 40px;text-align:center;color:var(--mut);font-size:.85re
   </section>
 
   <section class="panel" id="p-video">
-    <div class="intro">Video quay thao tác mở ca: nhập số tiền tồn theo mệnh giá, kiểm tra tổng rồi bấm <b>Xác nhận</b>, kèm phiếu báo cáo ca in ra.</div>
+    <div class="intro">Hai video thao tác mở ca: nhập tiền tồn theo mệnh giá, bấm <b>Xác nhận</b>, kiểm tra ca đã mở, kèm phiếu báo cáo ca in ra.</div>
+    <h3>Video 1: mở ca và nhập tiền đầu ca</h3>
     <video controls preload="metadata" playsinline src="video/mo-ca.mp4"></video>
     <p class="small">Nếu video không phát, tải trực tiếp: <a href="video/mo-ca.mp4">video/mo-ca.mp4</a></p>
+    <h3 style="margin-top:22px">Video 2: nhập tiền theo mệnh giá và kiểm tra ca đã mở</h3>
+    <video controls preload="metadata" playsinline src="video/mo-ca-2.mp4"></video>
+    <p class="small">Tải trực tiếp: <a href="video/mo-ca-2.mp4">video/mo-ca-2.mp4</a></p>
   </section>
 </main>
 
@@ -134,10 +138,12 @@ const FLOWS=[
  {t:"Vào POS",d:"Mở tab LINK BÁN HÀNG, chọn biểu tượng POS của cửa hàng.",img:"mc-1"},
  {t:"Mở ca bán hàng",d:"Bấm nút MỞ CA BÁN HÀNG. Có thể xem “Số dư tiền mặt” và lần đóng ca cuối để đối chiếu.",img:"mc-2"},
  {t:"Bấm SỬA",d:"Ở màn hình ca bán hàng, bấm nút SỬA (B3).",img:"mc-3-5"},
- {t:"Nhập thu ngân và nhân viên",d:"Thu ngân: nhập mã CHT. Nhân viên bán hàng (NVBH): nhập mã của tất cả nhân viên trong ca.",img:"mc-3-5"},
+ {t:"Nhập thu ngân và nhân viên",d:"Thu ngân: nhập mã CHT. Nhân viên bán hàng (NVBH): nhập mã của tất cả nhân viên trong ca. Ở bản POS mới (v2.0.1) ô này có tên “Trưởng ca” thay cho “Thu ngân”, chọn người trong danh sách gợi ra.",img:"mc-3-5"},
  {t:"Bấm LƯU",d:"Nhập xong thì ở vị trí nút SỬA sẽ hiện chữ LƯU. Bấm LƯU.",img:"mc-3-5"},
- {t:"Nhập số tiền tồn đầu ca",d:"Nhập số tiền tồn ở cột “Số tờ”. VD tiền tồn hôm qua 6.996.000 thì điền 6996 ở hàng 1.000đ. Kiểm tra kỹ tổng tiền rồi bấm XÁC NHẬN.",img:"mc-6",warn:"KIỂM TRA KỸ LẠI SỐ TIỀN TRƯỚC KHI XÁC NHẬN."},
- {t:"Tiếp tục bán",d:"Bấm TIẾP TỤC BÁN để vào màn hình bán hàng. Ca chuyển sang trạng thái “Đang xử lý”.",img:"mc-7"}
+ {t:"Nhập số tiền tồn đầu ca",d:"Nhập số tiền tồn ở cột “Số tờ”. VD tiền tồn hôm qua 6.996.000 thì điền 6996 ở hàng 1.000đ (tương tự 6.767.000 thì điền 6767). Kiểm tra kỹ tổng tiền rồi bấm XÁC NHẬN.",img:"mc-6",warn:"KIỂM TRA KỸ LẠI SỐ TIỀN TRƯỚC KHI XÁC NHẬN."},
+ {t:"Tiếp tục bán",d:"Bấm TIẾP TỤC BÁN để vào màn hình bán hàng. Ca chuyển sang trạng thái “Đang xử lý”.",img:"mc-7"},
+ {t:"Kiểm tra ca đã mở",d:"Ca đang ở bước “Đang xử lý”. Kiểm tra: Ngày giờ mở ca, Tổng tiền đầu ca (vd 6.767.000 ₫) khớp số đã nhập, Trưởng ca và Nhân viên bán hàng đúng. Các dòng Giao dịch, Đơn nhận cọc, Đơn trả cọc, Chi phí đều bằng 0 lúc mới mở.",img:"mc-8"},
+ {t:"Cuối ngày: Đóng ca bán hàng",d:"Hết ca bấm ĐÓNG CA BÁN HÀNG (cạnh nút TIẾP TỤC BÁN). Ca đi qua các bước Quản lý đóng ca, rồi Đã đóng và hạch toán. Đối chiếu tiền với công cụ “Đối chiếu kết ca”, và với phiếu báo cáo ca in ra.",img:"mc-8"}
 ]},
 {id:"khach",tab:"Lưu khách hàng",title:"Hướng dẫn lưu thông tin khách hàng",intro:"Dùng khi bán hàng để lưu số điện thoại khách và tích điểm.",steps:[
  {t:"Nhập mã nhân viên bán",d:"Nhập mã nhân viên bán ở thanh tìm kiếm phía trên.",img:"kh-1-2"},
@@ -171,7 +177,7 @@ const num=v=>parseFloat(String(v).replace(/[^\d.-]/g,""))||0;
 
 // Tabs + panels
 const tabs=$("#tabs"), panels=$("#panels");
-const tabList=[...FLOWS.map(f=>({id:f.id,tab:f.tab})),{id:"tools",tab:"Công cụ tính"},{id:"video",tab:"Video mở ca"}];
+const tabList=[...FLOWS.map(f=>({id:f.id,tab:f.tab})),{id:"tools",tab:"Công cụ tính"},{id:"video",tab:"Video"}];
 tabList.forEach(t=>{const b=document.createElement("button");b.textContent=t.tab;b.setAttribute("role","tab");b.dataset.id=t.id;b.onclick=()=>show(t.id);tabs.appendChild(b)});
 
 FLOWS.forEach(f=>{

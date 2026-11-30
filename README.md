@@ -8,7 +8,7 @@ Trang hướng dẫn thao tác POS cho nhân viên cửa hàng (CH06001 – CTO 
 - **Giảm giá ưu tiên**: nhập mật khẩu phòng cam, chọn kiểu và % giảm, lý do, kiểm tra rồi thanh toán
 - **Kiểm tra tồn kho**: Tồn kho, Báo cáo, Tồn kho hiện tại, chọn kho và sản phẩm, tải dữ liệu
 - **Công cụ tính**: đếm tiền theo mệnh giá, đối chiếu kết ca, tính chiết khấu
-- **Video mở ca**
+- **Video** (2 video mở ca)
 
 Mỗi bước có ảnh minh họa (bấm để phóng to), ô tích "Xong" và thanh tiến độ, lưu ngay trên trình duyệt. Có ô tìm kiếm bước và chế độ sáng/tối.
 
@@ -16,7 +16,7 @@ Mỗi bước có ảnh minh họa (bấm để phóng to), ô tích "Xong" và 
 ```
 index.html      trang chính (một file, không cần build)
 images/         ảnh minh họa từng bước
-video/mo-ca.mp4 video mở ca
+video/          2 video mở ca (mo-ca.mp4, mo-ca-2.mp4)
 ```
 
 ## Chạy
